@@ -1,167 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Karthic K C - Software Engineer Portfolio</title>
-  <style>
-    /* Reset */
-    * {
-      margin: 0; padding: 0; box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background: #f7f9fc;
-      color: #23235B;
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    /* Container */
-    .container {
-      max-width: 960px;
-      padding: 20px;
-      margin: 30px auto;
-      background: white;
-      box-shadow: 0 8px 40px rgba(50,50,100,0.1);
-      border-radius: 10px;
-    }
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    header h1 {
-      font-size: 2.8rem;
-      color: #304FFE;
-      margin-bottom: 10px;
-    }
-    header h2 {
-      font-weight: 400;
-      font-size: 1.4rem;
-      color: #5559b0;
-      margin-bottom: 6px;
-    }
-    header p {
-      font-size: 1rem;
-      color: #666a99;
-    }
-    header a {
-      color: #304FFE;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    /* Navigation */
-    nav {
-      background: #304FFE;
-      padding: 10px 0;
-      border-radius: 0 0 10px 10px;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    nav button {
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1rem;
-      padding: 10px 20px;
-      cursor: pointer;
-      transition: background 0.3s ease;
-      border-radius: 6px;
-      margin: 0 6px;
-    }
-    nav button:hover,
-    nav button.active {
-      background: #1a26db;
-    }
-    /* Sections */
-    section {
-      display: none;
-      animation: fadeIn 0.5s ease forwards;
-    }
-    section.active {
-      display: block;
-    }
-    section h3 {
-      font-size: 1.8rem;
-      color: #304FFE;
-      margin-bottom: 15px;
-      border-bottom: 3px solid #E6E6F7;
-      padding-bottom: 6px;
-    }
-    /* Lists */
-    ul {
-      margin-left: 20px;
-      margin-bottom: 20px;
-    }
-    ul li {
-      margin-bottom: 6px;
-    }
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
-    th, td {
-      border: 1px solid #d6d9e6;
-      padding: 10px;
-      text-align: left;
-    }
-    th {
-      background: #E6E6F7;
-      font-weight: 600;
-    }
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 12px 0;
-      margin-top: auto;
-      color: #999;
-      font-size: 0.9rem;
-    }
-    /* Responsive */
-    @media (max-width: 600px) {
-      nav button {
-        font-size: 0.9rem;
-        padding: 8px 12px;
-        margin: 0 3px;
-      }
-    }
-    /* Animations */
-    @keyframes fadeIn {
-      from {opacity: 0;}
-      to {opacity: 1;}
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reactive GIF Background Portfolio</title>
+<style>
+  /* Basic reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    background-color: #0e1016;
+    color: #dcdfee;
+  }
+  /* Background container */
+  #bg-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -10;
+    pointer-events: none; /* So it doesn’t block clicks */
+  }
+  #bg-container img {
+    width: 110vw;
+    height: 110vh;
+    object-fit: cover;
+    filter: brightness(0.3) contrast(1.1);
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+    user-select: none;
+  }
+  /* Content container */
+  .container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(20, 25, 40, 0.85);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 40px #4a5ad9cc;
+    color: #cfd6ff;
+    position: relative;
+    z-index: 1;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+  header h1 {
+    font-size: 3rem;
+    color: #8fa9ff;
+    text-shadow: 0 0 10px #677fff;
+    margin-bottom: 8px;
+  }
+  header h2 {
+    font-weight: 500;
+    font-size: 1.4rem;
+    color: #aabaff;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  header p, header a {
+    color: #bbc7ffdd;
+    font-weight: 600;
+  }
+  header a:hover {
+    color: #eef2ff;
+    text-decoration: underline;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  nav button {
+    background-color: transparent;
+    border: 2px solid #aebeff;
+    color: #aebeff;
+    border-radius: 12px;
+    padding: 10px 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 110px;
+    max-width: 160px;
+    flex-grow: 1;
+    text-transform: uppercase;
+  }
+  nav button.active,
+  nav button:hover {
+    background-color: #6f7fff;
+    color: #1b2140;
+    border-color: #5a66ec;
+    box-shadow: 0 0 10px #5a66ecbb;
+  }
+  section {
+    display: none;
+    animation: fadeUp 0.5s ease forwards;
+    margin-bottom: 40px;
+  }
+  section.active {
+    display: block;
+  }
+  section h3 {
+    color: #7a8fff;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #5d6edd66;
+    padding-bottom: 8px;
+  }
+  ul {
+    margin-left: 30px;
+    font-size: 1.15rem;
+  }
+  ul li {
+    margin-bottom: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 1rem;
+    color: #c3cfff;
+  }
+  th, td {
+    border-bottom: 1px solid #5259a8;
+    padding: 14px 18px;
+    text-align: left;
+  }
+  th {
+    background-color: #545fbcaa;
+    font-weight: 700;
+  }
+  footer {
+    text-align: center;
+    padding: 15px 0;
+    color: #8a94bd;
+    font-weight: 600;
+    border-top: 1px solid #494f8f55;
+  }
+  /* Animation */
+  @keyframes fadeUp {
+    0% {opacity: 0; transform: translateY(25px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+  /* Responsive */
+  @media (max-width: 720px) {
+    header h1 { font-size: 2.4rem; }
+    section h3 { font-size: 1.7rem; }
+    nav button { max-width: 100%; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
+  <div id="bg-container">
+    <img alt="" src="https://i.pinimg.com/originals/55/01/60/5501609ee45d514d1f2c4a63502045e2.gif" />
+  </div>
+
+  <div class="container" role="main">
     <header>
       <h1>KARTHIC K C</h1>
       <h2>Aspiring Software Engineer | AI & Angular Developer</h2>
       <p>Chennai, Tamil Nadu, India</p>
-      <p>+91 73059 14141 | karthiccoc1@gmail.com | <a href="https://linkedin.com/in/karthic-kc" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p>+91 73059 14141 | <a href="mailto:karthiccoc1@gmail.com">karthiccoc1@gmail.com</a> | 
+         <a href="https://linkedin.com/in/karthic-kc" target="_blank" rel="noopener">LinkedIn</a></p>
     </header>
-
-    <nav>
-      <button class="nav-btn active" data-target="about">About Me</button>
-      <button class="nav-btn" data-target="skills">Skills</button>
-      <button class="nav-btn" data-target="edu">Education</button>
-      <button class="nav-btn" data-target="exp">Experience</button>
-      <button class="nav-btn" data-target="projects">Projects</button>
-      <button class="nav-btn" data-target="achievements">Achievements</button>
-      <button class="nav-btn" data-target="knowledge">AI & Angular Knowledge</button>
-      <button class="nav-btn" data-target="contact">Contact</button>
+    <nav aria-label="Primary navigation">
+      <button class="nav-btn active" data-target="about" aria-expanded="true">About Me</button>
+      <button class="nav-btn" data-target="skills" aria-expanded="false">Skills</button>
+      <button class="nav-btn" data-target="edu" aria-expanded="false">Education</button>
+      <button class="nav-btn" data-target="exp" aria-expanded="false">Experience</button>
+      <button class="nav-btn" data-target="projects" aria-expanded="false">Projects</button>
+      <button class="nav-btn" data-target="achievements" aria-expanded="false">Achievements</button>
+      <button class="nav-btn" data-target="knowledge" aria-expanded="false">AI & Angular Knowledge</button>
+      <button class="nav-btn" data-target="contact" aria-expanded="false">Contact</button>
     </nav>
 
-    <section id="about" class="active">
+    <section id="about" class="active" tabindex="0">
       <h3>About Me</h3>
       <p>Ambitious and results-driven Computer Science Engineer with a strong foundation in software development, web technologies, AI, and Angular. Experienced in AI-powered healthcare solutions and collaborative project delivery. Passionate about innovation and organizational growth.</p>
     </section>
-
-    <section id="skills">
+    <section id="skills" tabindex="0">
       <h3>Skills</h3>
       <ul>
         <li>Python, Java, C, JavaScript, PHP, SQL</li>
@@ -173,8 +203,7 @@
         <li>Teamwork, Communication, Versatility</li>
       </ul>
     </section>
-
-    <section id="edu">
+    <section id="edu" tabindex="0">
       <h3>Education</h3>
       <table>
         <thead>
@@ -187,8 +216,7 @@
         </tbody>
       </table>
     </section>
-
-    <section id="exp">
+    <section id="exp" tabindex="0">
       <h3>Professional Experience</h3>
       <h4>Intern - Indian Bank IT Department, Chennai (Sep 2023 – Oct 2023)</h4>
       <ul>
@@ -197,8 +225,7 @@
         <li>Collaborated with teams for seamless integration of new features.</li>
       </ul>
     </section>
-
-    <section id="projects">
+    <section id="projects" tabindex="0">
       <h3>Projects</h3>
       <h4>MedBot (AI-Powered Healthcare Assistant) - Sep 2022 to Present</h4>
       <ul>
@@ -208,16 +235,14 @@
         <li>Addressed major challenges in healthcare access with innovative AI solutions.</li>
       </ul>
     </section>
-
-    <section id="achievements">
+    <section id="achievements" tabindex="0">
       <h3>Achievements</h3>
       <ul>
         <li>Delivered critical components of MedBot for healthcare sector impact.</li>
         <li>Recognized for optimizing IT workflows and user satisfaction at Indian Bank.</li>
       </ul>
     </section>
-
-    <section id="knowledge">
+    <section id="knowledge" tabindex="0">
       <h3>AI & Angular Knowledge</h3>
       <ul>
         <li>Artificial Intelligence: Developed and trained AI models for healthcare and automation.</li>
@@ -225,8 +250,7 @@
         <li>Healthcare Tech: Applying tech innovations to improve access and data efficiency in healthcare.</li>
       </ul>
     </section>
-
-    <section id="contact">
+    <section id="contact" tabindex="0">
       <h3>Contact</h3>
       <p><strong>Phone:</strong> +91 73059 14141</p>
       <p><strong>Email:</strong> <a href="mailto:karthiccoc1@gmail.com">karthiccoc1@gmail.com</a></p>
@@ -235,30 +259,52 @@
       <p><strong>Interests:</strong> AI, Angular, Healthcare Technology, Automation</p>
     </section>
   </div>
-
   <footer>
     <p>&copy; 2025 Karthic K C</p>
   </footer>
 
   <script>
-    // Navigation button click handling
+    // Select buttons and sections
     const buttons = document.querySelectorAll('nav button');
     const sections = document.querySelectorAll('section');
+    const bgImg = document.querySelector('#bg-container img');
 
+    // Navigation button clicks
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        // Remove active from all buttons & sections
-        buttons.forEach(b => b.classList.remove('active'));
+        buttons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-expanded', 'false');
+        });
         sections.forEach(s => s.classList.remove('active'));
 
-        // Add active class to clicked button
         btn.classList.add('active');
-        // Show corresponding section
+        btn.setAttribute('aria-expanded', 'true');
         const activeSection = document.getElementById(btn.dataset.target);
-        if (activeSection) activeSection.classList.add('active');
-        window.scrollTo(0,0);
+        if (activeSection) {
+          activeSection.classList.add('active');
+          activeSection.focus();
+        }
+        window.scrollTo({top: 0, behavior: 'smooth'});
       });
+    });
+
+    // Reactive fancy background movement on mouse move
+    window.addEventListener('mousemove', e => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth) - 0.5;  // from -0.5 to 0.5
+      const y = (e.clientY / innerHeight) - 0.5; // from -0.5 to 0.5
+
+      const translateX = x * 20;  // max 20px left-right
+      const translateY = y * 20;  // max 20px up-down
+
+      const scale = 1 + Math.min(Math.abs(x), Math.abs(y)) * 0.06;
+
+      if (bgImg) {
+        bgImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      }
     });
   </script>
 </body>
 </html>
+

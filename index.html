@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Karthic K C - Portfolio with Light/Dark Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Karthic K C - Portfolio with Light/Dark Mode & Reactive BG</title>
 <style>
   /* Reset & base */
   * {
@@ -13,12 +13,10 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     scroll-behavior: smooth;
   }
-
   html, body {
     height: 100%;
     overflow-x: hidden;
   }
-
   body {
     min-height: 100vh;
     display: flex;
@@ -28,19 +26,19 @@
     transition: color 0.4s ease, background-color 0.4s ease;
   }
 
-  /* Light Mode styles */
+  /* Light Mode */
   body.light {
     background-color: #f0f4ff;
     color: #1f1f47;
   }
 
-  /* Dark Mode styles */
+  /* Dark Mode */
   body.dark {
     background-color: #0f0f19;
     color: #dcdfee;
   }
 
-  /* Background container common */
+  /* Background container & image */
   #bg-container {
     position: fixed;
     top: 0; left: 0;
@@ -48,53 +46,52 @@
     height: 100vh;
     overflow: hidden;
     z-index: -10;
-    pointer-events: none; /* Don’t block clicks */
+    pointer-events: none;
   }
   #bg-container img {
     width: 110vw;
     height: 110vh;
     object-fit: cover;
-    transition: filter 0.5s ease, transform 0.2s ease-out;
+    filter: brightness(0.3) contrast(1.1);
+    transition: filter 0.5s ease, transform 0.15s ease-out;
     user-select: none;
     will-change: transform;
   }
-
-  /* Overlay for dark mode */
-  body.dark #bg-container::after {
-    content: "";
-    position: fixed;
-    top: 0; left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(15, 15, 25, 0.85);
-    pointer-events: none;
-    z-index: -5;
+  body.light #bg-container img {
+    filter: brightness(1.1) contrast(1);
   }
 
-  /* Overlay for light mode */
+  /* Overlay for dark and light modes */
+  body.dark #bg-container::after,
   body.light #bg-container::after {
     content: "";
     position: fixed;
     top: 0; left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(255, 255, 255, 0.75);
     pointer-events: none;
     z-index: -5;
+  }
+  body.dark #bg-container::after {
+    background: rgba(15, 15, 25, 0.85);
+  }
+  body.light #bg-container::after {
+    background: rgba(255, 255, 255, 0.65);
   }
 
   /* Container */
   .container {
     max-width: 900px;
     margin: 40px auto;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 20px;
     padding: 40px 45px;
-    box-shadow: 0 0 30px 5px rgba(50, 70, 130, 0.2);
-    backdrop-filter: saturate(180%) blur(12px);
-    z-index: 1;
+    border-radius: 20px;
     position: relative;
+    z-index: 1;
+    backdrop-filter: saturate(180%) blur(12px);
     transition: background-color 0.4s ease, color 0.4s ease;
+    box-shadow: 0 0 30px 5px rgba(50, 70, 130, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    color: #1f1f47;
   }
   body.dark .container {
     background: rgba(32, 38, 56, 0.85);
@@ -107,7 +104,6 @@
     text-align: center;
     margin-bottom: 40px;
   }
-
   header h1 {
     font-size: 3.3rem;
     font-weight: 900;
@@ -117,7 +113,7 @@
   }
   body.light header h1 {
     color: #273c75;
-    text-shadow: 0 0 8px rgba(103,117,255,0.8);
+    text-shadow: 0 0 8px rgba(103, 117, 255, 0.8);
   }
   body.dark header h1 {
     color: #a3bffa;
@@ -140,6 +136,7 @@
 
   header p, header a {
     font-weight: 600;
+    margin: 4px 0;
     transition: color 0.4s ease;
   }
   body.light header p, body.light header a {
@@ -185,6 +182,7 @@
     font-size: 1rem;
     box-shadow: 1px 1px 4px #434e8b44;
     border: 2px solid;
+    user-select: none;
   }
   body.light nav button {
     border-color: #6579f744;
@@ -323,6 +321,7 @@
     box-shadow: 0 0 15px rgba(111, 127, 255, 0.8);
     z-index: 1000;
     transition: background-color 0.4s ease;
+    user-select: none;
   }
   #mode-toggle:hover {
     background: #889aff;
@@ -348,8 +347,12 @@
       padding: 10px 18px;
       font-size: 0.9rem;
     }
-    section h3 { font-size: 1.6rem; }
-    header h1 { font-size: 2.4rem; }
+    section h3 {
+      font-size: 1.6rem;
+    }
+    header h1 {
+      font-size: 2.4rem;
+    }
   }
 </style>
 </head>
@@ -459,7 +462,7 @@
   </footer>
 
 <script>
-  // Toggle Light/Dark Mode
+  // Dark / Light mode toggle button
   const toggleBtn = document.getElementById('mode-toggle');
   const body = document.body;
   const bgImg = document.querySelector('#bg-container img');
@@ -481,7 +484,7 @@
     localStorage.setItem('portfolioMode', mode);
   }
 
-  // Load saved mode or default to dark
+  // Restore saved mode or default to dark
   let savedMode = localStorage.getItem('portfolioMode') || 'dark';
   setMode(savedMode);
 
@@ -490,7 +493,7 @@
     setMode(currentMode === 'dark' ? 'light' : 'dark');
   });
 
-  // Navigation button clicks
+  // Navigation buttons
   const buttons = document.querySelectorAll('nav button');
   const sections = document.querySelectorAll('section');
   buttons.forEach(btn => {
@@ -512,21 +515,30 @@
     });
   });
 
-  // Reactive background movement on mouse move
-  window.addEventListener('mousemove', e => {
-    const { innerWidth, innerHeight } = window;
-    const x = (e.clientX / innerWidth) - 0.5;
-    const y = (e.clientY / innerHeight) - 0.5;
-
+  // Reactive background movement for mouse move / device tilt
+  function updateBackgroundTransform(x, y) {
     const translateX = x * 20;
     const translateY = y * 20;
     const scale = 1 + Math.min(Math.abs(x), Math.abs(y)) * 0.06;
-
     if (bgImg) {
       bgImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
     }
-  });
-</script>
+  }
 
+  window.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth) - 0.5;
+    const y = (e.clientY / window.innerHeight) - 0.5;
+    updateBackgroundTransform(x, y);
+  });
+
+  window.addEventListener('deviceorientation', e => {
+    const maxTilt = 45;
+    const gamma = (e.gamma || 0) / maxTilt;
+    const beta = ((e.beta || 0) - 90) / maxTilt;
+    const x = Math.max(Math.min(gamma * 0.5, 0.5), -0.5);
+    const y = Math.max(Math.min(beta * 0.5, 0.5), -0.5);
+    updateBackgroundTransform(x, y);
+  }, true);
+</script>
 </body>
 </html>

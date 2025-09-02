@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karthic K C - Software Engineer Portfolio</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: #f7f9fc;
+      color: #23235B;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Container */
+    .container {
+      max-width: 960px;
+      padding: 20px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 8px 40px rgba(50,50,100,0.1);
+      border-radius: 10px;
+    }
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      color: #304FFE;
+      margin-bottom: 10px;
+    }
+    header h2 {
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: #5559b0;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 1rem;
+      color: #666a99;
+    }
+    header a {
+      color: #304FFE;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    /* Navigation */
+    nav {
+      background: #304FFE;
+      padding: 10px 0;
+      border-radius: 0 0 10px 10px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      border-radius: 6px;
+      margin: 0 6px;
+    }
+    nav button:hover,
+    nav button.active {
+      background: #1a26db;
+    }
+    /* Sections */
+    section {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    section.active {
+      display: block;
+    }
+    section h3 {
+      font-size: 1.8rem;
+      color: #304FFE;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #E6E6F7;
+      padding-bottom: 6px;
+    }
+    /* Lists */
+    ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+    ul li {
+      margin-bottom: 6px;
+    }
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #d6d9e6;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #E6E6F7;
+      font-weight: 600;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 12px 0;
+      margin-top: auto;
+      color: #999;
+      font-size: 0.9rem;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav button {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+        margin: 0 3px;
+      }
+    }
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>KARTHIC K C</h1>
+      <h2>Aspiring Software Engineer | AI & Angular Developer</h2>
+      <p>Chennai, Tamil Nadu, India</p>
+      <p>+91 73059 14141 | karthiccoc1@gmail.com | <a href="https://linkedin.com/in/karthic-kc" target="_blank" rel="noopener">LinkedIn</a></p>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" data-target="about">About Me</button>
+      <button class="nav-btn" data-target="skills">Skills</button>
+      <button class="nav-btn" data-target="edu">Education</button>
+      <button class="nav-btn" data-target="exp">Experience</button>
+      <button class="nav-btn" data-target="projects">Projects</button>
+      <button class="nav-btn" data-target="achievements">Achievements</button>
+      <button class="nav-btn" data-target="knowledge">AI & Angular Knowledge</button>
+      <button class="nav-btn" data-target="contact">Contact</button>
+    </nav>
+
+    <section id="about" class="active">
+      <h3>About Me</h3>
+      <p>Ambitious and results-driven Computer Science Engineer with a strong foundation in software development, web technologies, AI, and Angular. Experienced in AI-powered healthcare solutions and collaborative project delivery. Passionate about innovation and organizational growth.</p>
+    </section>
+
+    <section id="skills">
+      <h3>Skills</h3>
+      <ul>
+        <li>Python, Java, C, JavaScript, PHP, SQL</li>
+        <li>HTML, CSS, Angular Framework</li>
+        <li>Artificial Intelligence, Machine Learning, Data Analytics</li>
+        <li>UiPath - Process Automation</li>
+        <li>Visual Studio, Visual Studio Code, Git</li>
+        <li>Canva, Figma - Design Tools</li>
+        <li>Teamwork, Communication, Versatility</li>
+      </ul>
+    </section>
+
+    <section id="edu">
+      <h3>Education</h3>
+      <table>
+        <thead>
+          <tr><th>Degree</th><th>Institution</th><th>Year</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>B.E. Computer Science Engineering</td><td>Sri Sairam Engineering College, Chennai</td><td>2021–2025</td><td>CGPA: 7.66</td></tr>
+          <tr><td>HSC</td><td>Al Yasmin International School, Riyadh, KSA</td><td>2020–2021</td><td>87%</td></tr>
+          <tr><td>SSLC</td><td>Jabal Farasan Int’l School, Rabigh, KSA</td><td>2018–2019</td><td>83.5%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="exp">
+      <h3>Professional Experience</h3>
+      <h4>Intern - Indian Bank IT Department, Chennai (Sep 2023 – Oct 2023)</h4>
+      <ul>
+        <li>Engineered a Unified System Portal using HTML, CSS, JavaScript, enhancing site UI and functionality.</li>
+        <li>Optimized new and existing web portals for better performance and user experience.</li>
+        <li>Collaborated with teams for seamless integration of new features.</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h3>Projects</h3>
+      <h4>MedBot (AI-Powered Healthcare Assistant) - Sep 2022 to Present</h4>
+      <ul>
+        <li>Architected AI-powered medical assistance bot focused on health info & support.</li>
+        <li>Developed intelligent appointment scheduler, blood bank management, psychiatric therapy module.</li>
+        <li>Led design of healthcare Co-Bot to assist users in medical facilities.</li>
+        <li>Addressed major challenges in healthcare access with innovative AI solutions.</li>
+      </ul>
+    </section>
+
+    <section id="achievements">
+      <h3>Achievements</h3>
+      <ul>
+        <li>Delivered critical components of MedBot for healthcare sector impact.</li>
+        <li>Recognized for optimizing IT workflows and user satisfaction at Indian Bank.</li>
+      </ul>
+    </section>
+
+    <section id="knowledge">
+      <h3>AI & Angular Knowledge</h3>
+      <ul>
+        <li>Artificial Intelligence: Developed and trained AI models for healthcare and automation.</li>
+        <li>Angular Framework: Skilled in modern web app development using Angular and API integration.</li>
+        <li>Healthcare Tech: Applying tech innovations to improve access and data efficiency in healthcare.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h3>Contact</h3>
+      <p><strong>Phone:</strong> +91 73059 14141</p>
+      <p><strong>Email:</strong> <a href="mailto:karthiccoc1@gmail.com">karthiccoc1@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/karthic-kc" target="_blank" rel="noopener">linkedin.com/in/karthic-kc</a></p>
+      <p><strong>Languages:</strong> English, Tamil</p>
+      <p><strong>Interests:</strong> AI, Angular, Healthcare Technology, Automation</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Karthic K C</p>
+  </footer>
+
+  <script>
+    // Navigation button click handling
+    const buttons = document.querySelectorAll('nav button');
+    const sections = document.querySelectorAll('section');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active from all buttons & sections
+        buttons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+
+        // Add active class to clicked button
+        btn.classList.add('active');
+        // Show corresponding section
+        const activeSection = document.getElementById(btn.dataset.target);
+        if (activeSection) activeSection.classList.add('active');
+        window.scrollTo(0,0);
+      });
+    });
+  </script>
+</body>
+</html>
